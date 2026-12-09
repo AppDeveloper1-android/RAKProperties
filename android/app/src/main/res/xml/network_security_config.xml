@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+
+    <!-- ❌ Block everything by default (no system CAs trusted) -->
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors />
+    </base-config>
+
+    <!-- ✅ Allow HTTP for Metro bundler (debug only) -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+    <!-- ✅ Production Domains (Pinned + Trusted) -->
+
+    <domain-config>
+        <domain includeSubdomains="true">eo-techapp.reflexioncafm.com</domain>
+        <pin-set expiration="2027-01-10">
+            <pin digest="SHA-256">0va3l0xzGXg48ZKkWbLhQDuVD4zNfg+eHPwTiy44s+0=</pin>
+            <!-- Add BACKUP pin here -->
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config>
+        <domain includeSubdomains="true">eo-techapp-pprod.reflexioncafm.com</domain>
+        <pin-set expiration="2027-01-10">
+            <pin digest="SHA-256">0va3l0xzGXg48ZKkWbLhQDuVD4zNfg+eHPwTiy44s+0=</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config>
+        <domain includeSubdomains="true">fmd-techapp.reflexioncafm.com</domain>
+        <pin-set expiration="2027-01-10">
+            <pin digest="SHA-256">0va3l0xzGXg48ZKkWbLhQDuVD4zNfg+eHPwTiy44s+0=</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+    <domain-config>
+        <domain includeSubdomains="true">fmd-techapp-uat.reflexioncafm.com</domain>
+        <pin-set expiration="2027-01-10">
+            <pin digest="SHA-256">0va3l0xzGXg48ZKkWbLhQDuVD4zNfg+eHPwTiy44s+0=</pin>
+        </pin-set>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+    <!-- ✅ HTTP allowed only for this one -->
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">latticedxb.fortiddns.com</domain>
+        <trust-anchors>
+            <certificates src="system"/>
+        </trust-anchors>
+    </domain-config>
+
+</network-security-config>

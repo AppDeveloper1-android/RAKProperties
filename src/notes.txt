@@ -1,0 +1,108 @@
+sample asset code  > R456/22-AC-VRD-2
+
+ittest
+abcd1234$
+
+133189
+Abcd1234$
+
+Status	Id
+Unassigned	1
+Assigned	2
+Site Attended	3
+Temp. Fix	4
+Hold	5
+Client Hold	6
+Completed	7
+Closed	8
+Cancelled	9
+Out of Scope - Declined	10
+Out of Scope – To be Quoted	11
+Quotation Submitted	12
+Awaiting Mgmt Approval	13
+CS Approved	14
+Quotation Rejected	15
+LPO Issued	16
+Work Started	17
+Awaiting CS Approval	18
+Re-Opened	19
+Awaiting Invoice	20
+Rejected for Resubmission	21
+Emergency Work Approved	22
+Work Order Rejected	23
+URGENT Quotation Approved	24
+Awaiting Payment	25
+Invoice Rejected	26
+Emergency Approval Requested	27
+Emergency Work Rejected	28
+JCR Submitted	29
+JCR Approved	30
+JCR Rejected	31
+JCP Submitted	32
+JCP Approved	33
+JCP Rejected	34
+Escalated	40
+Awaiting Quotation Approval by Customer	41
+Quotation Approved by Customer	42
+Quotation Rejected by Customer	43
+Transferred	44
+Awaiting Management Approval	45
+Quotation Approved by Management	46
+Quotation Rejected by Management	47
+Quotation Rejected by Management	48
+Awaiting Quality Check	50
+Awaiting Invoice	60
+Invoice Submitted	70
+Ready to Execute	80
+MR Generated	100
+On Hold	101
+To be Called	102
+Call Back Requested	103
+Attempted	104
+Customer Ignored	105
+Workorder Regretted	106
+Workorder Viewed	107
+Acknowledged	108
+Appoinment Booked	109
+Unassigned	110
+Reject	111
+Approve	112
+Awaiting Appointment	305
+Confirmed	310
+Awaiting Re-Appointment	315
+Customer Reschedule	320
+Customer Not Available	325
+Appointment Unassigned	330
+Customer Not Responding	350
+Getting Delayed	360
+Delay Acknowledged	370
+To Be Declined	375
+Geolocation Skipped	400
+Out of Scope - RCQ	401
+Trip Started	402
+Out of Scope - RCQ Submitted	403
+WO Generated	500
+Appointment Scheduled	501
+Assigned	505
+Assigned	510
+Sent to Store	550
+Sent to CC	560
+Child WO Generated	600
+Link WO Generated	650
+Delay Warning by Customer Request	660
+Delay Warning by Internal Request	670
+Satisfaction Score Obtained	672
+Job not Executed	673
+Waiting for Material - Tenant	674
+Scheduled	675
+In Progress	685
+New	695
+Send for Help-Supervisor	715
+Open	725
+Waiting for Material	745
+Assigned to FM	746
+Assigned to CRM	748
+Assigned to EOL Team	752
+Reopen	753
+Close	760
+Awaiting Quotation Approval by Tenant	800

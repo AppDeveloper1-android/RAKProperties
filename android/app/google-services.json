@@ -1,0 +1,35 @@
+{
+  "project_info": {
+    "project_number": "935949883130",
+    "project_id": "reflexion-technician",
+    "storage_bucket": "reflexion-technician.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:935949883130:android:f6f24bff70f00b95261b43",
+        "android_client_info": {
+          "package_name": "com.rakreflexionfieldservices"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBa046DGj_aFRs9DNxp6IgpHOMvxqtxFSg"
+        },
+        {
+          "current_key": "AIzaSyBlPmq0Er-nui07EbfOEpbHCvSJNvjQsWk"
+        },
+        {
+          "current_key": "AIzaSyARlz-wVHCPkcsrTQvAa0VjWpFzsApR0Mg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,18 @@
+export default {
+  City: "",
+  Area: "",
+  Property: "",
+  ZoneGroup: "",
+  Zone: "",
+  SubZone: "",
+  BaseUnit: "",
+  FunctionalType: "",
+  FunctionalSubType: "",
+  UnitSizeType: "",
+  Occupiable: "",
+  BaseUnitTagCode: "",
+  ReportingLevel: "",
+  Criticality:"",
+  isCheckedPermit: false,
+  isCheckedTenant: false,
+};

@@ -1,0 +1,18 @@
+export default {
+  VDocDate: "",
+  DocDate: "",
+  DocNo: "",
+  Priority: "",
+  MTRCategory1: "",
+  MTRCategory2: "",
+  MTRCategory3: "",
+  Billable: "",
+  Store: "",
+  Supply: "",
+  Remarks: "",
+  ItemCategory: "",
+  ItemSubCategory: "",
+  ItemNames: "",
+  imgList: [],
+  bookingList: [],
+};

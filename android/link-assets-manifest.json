@@ -1,0 +1,57 @@
+{
+  "migIndex": 1,
+  "data": [
+    {
+      "path": "assets/fonts/DMSans-Bold.ttf",
+      "sha1": "ba828d9137dac8d986a3ea97ca56e390897a0b14"
+    },
+    {
+      "path": "assets/fonts/Lato-Black.ttf",
+      "sha1": "573229cbc4622190a38adff3d906e0c1466802bd"
+    },
+    {
+      "path": "assets/fonts/Lato-BlackItalic.ttf",
+      "sha1": "ce2095485c0274ed904e096b80448bc48f56c3bd"
+    },
+    {
+      "path": "assets/fonts/Lato-Bold.ttf",
+      "sha1": "c330d59f3e64e07a2571c2ba4f4109b20a168f69"
+    },
+    {
+      "path": "assets/fonts/Lato-BoldItalic.ttf",
+      "sha1": "2007f546660221940e9dc6b9a3cae9b72fbe17af"
+    },
+    {
+      "path": "assets/fonts/Lato-Hairline.ttf",
+      "sha1": "fa540e486ce62d6883201b0a545c4facf2511253"
+    },
+    {
+      "path": "assets/fonts/Lato-HairlineItalic.ttf",
+      "sha1": "4e75ebff548ef432bc417e8686d52ffb7c9cbe35"
+    },
+    {
+      "path": "assets/fonts/Lato-Italic.ttf",
+      "sha1": "e4cea8035a258a869a6139fbf74e6d0c247bd49b"
+    },
+    {
+      "path": "assets/fonts/Lato-Light.ttf",
+      "sha1": "6eb95108fef81bd8cfbf7e20d4ca0634e5989019"
+    },
+    {
+      "path": "assets/fonts/Lato-LightItalic.ttf",
+      "sha1": "584f340776412f77f04de06ee04348ef823d5097"
+    },
+    {
+      "path": "assets/fonts/Lato-Medium.ttf",
+      "sha1": "c78e94b7cc0b782eef4f9f2be371c3cf9c3f6eaf"
+    },
+    {
+      "path": "assets/fonts/Lato-Regular.ttf",
+      "sha1": "127f241871a9fe42cd8d073a0835410f3824d57c"
+    },
+    {
+      "path": "assets/fonts/Lato-Semibold.ttf",
+      "sha1": "96569e2cfcc3a298bb1aea21103d0d1e3c7e2ed4"
+    }
+  ]
+}

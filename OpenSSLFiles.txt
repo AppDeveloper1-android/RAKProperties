@@ -1,0 +1,48 @@
+built on: Wed Jan 28 15:00:34 2026 UTC
+platform: VC-WIN64A
+options:  bn(64,64)
+compiler: cl  /Z7 /Fdossl_static.pdb /Gs0 /GF /Gy /MD /W3 /wd4090 /nologo /O2 -DL_ENDIAN -DOPENSSL_PIC -D"OPENSSL_BUILDING_OPENSSL" -D"OPENSSL_SYS_WIN32" -D"WIN32_LEAN_AND_MEAN" -D"UNICODE" -D"_UNICODE" -D"_CRT_SECURE_NO_DEPRECATE" -D"_WINSOCK_DEPRECATED_NO_WARNINGS" -D"NDEBUG" -D_WINSOCK_DEPRECATED_NO_WARNINGS -D_WIN32_WINNT=0x0502
+OPENSSLDIR: "C:\Program Files\Common Files\SSL"
+ENGINESDIR: "C:\Program Files\OpenSSL\lib\engines-3"
+MODULESDIR: "C:\Program Files\OpenSSL\lib\ossl-modules"
+Seeding source: os-specific
+CPUINFO: OPENSSL_ia32cap=0x7ffaf3ffffebffff:0x00000000029c6fbf:0x000000009c002600:0x0000000000000000:0x0000000000000000
+
+C:\Users\Lattic>openssl s_client -connect eo-techapp.reflexioncafm.com:443 -servername eo-techapp.reflexioncafm.com > cert.pem
+Connecting to 64:ff9b::4af3:f0b9
+depth=2 C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., CN=Go Daddy Root Certificate Authority - G2
+verify error:num=19:self-signed certificate in certificate chain
+verify return:1
+depth=2 C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., CN=Go Daddy Root Certificate Authority - G2
+verify return:1
+depth=1 C=US, ST=Arizona, L=Scottsdale, O=GoDaddy.com, Inc., OU=http://certs.godaddy.com/repository/, CN=Go Daddy Secure Certificate Authority - G2
+verify return:1
+depth=0 CN=*.reflexioncafm.com
+verify return:1
+^C
+C:\Users\Lattic>openssl x509 -in cert.pem -pubkey -noout > pubkey.pem
+
+C:\Users\Lattic>openssl pkey -pubin -in pubkey.pem -outform DER > pubkey.der
+
+C:\Users\Lattic>openssl dgst -sha256 -binary pubkey.der > hash.bin
+
+C:\Users\Lattic>openssl enc -base64 -in hash.bin
+0va3l0xzGXg48ZKkWbLhQDuVD4zNfg+eHPwTiy44s+0=
+
+C:\Users\Lattic>openssl s_client -connect tg-techapp.reflexioncafm.com:443 -servername tg-techapp.reflexioncafm.com > cert.pem
+The process cannot access the file because it is being used by another process.
+
+C:\Users\Lattic>
+
+openssl s_client -connect eo-techapp.reflexioncafm.com:443 -servername eo-techapp.reflexioncafm.com > cert.pem
+openssl s_client -connect eo-techapp-pprod.reflexioncafm.com:443 -servername eo-techapp-pprod.reflexioncafm.com > cert.pem
+openssl s_client -connect tg-techapp.reflexioncafm.com:443 -servername tg-techapp.reflexioncafm.com > cert.pem
+openssl s_client -connect tg-techapp-uat.reflexioncafm.com:443 -servername tg-techapp-uat.reflexioncafm.com > cert.pem
+
+openssl s_client -connect fmd-techapp.reflexioncafm.com:443 -servername fmd-techapp.reflexioncafm.com > cert.pem
+
+openssl s_client -connect fmd-techapp.reflexioncafm.com:443 -servername fmd-techapp.reflexioncafm.com </dev/null 2>/dev/null \
+| openssl x509 -pubkey -noout \
+| openssl pkey -pubin -outform der \
+| openssl dgst -sha256 -binary \
+| openssl enc -base64
