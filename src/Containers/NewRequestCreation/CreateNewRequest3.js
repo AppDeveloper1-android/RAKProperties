@@ -107,72 +107,7 @@ export default CreateNewRequest3 = props => {
         : await uploadPhotoDetails();
     }
   };
-  const SubmitFormFMD = async () => {
-    ZCommon.ShowLoading(true);
-    const params = {
-      MRNumber: 1,
-      SubZone: NewRequest.SubZone.SubZoneId,
-      Location:
-        NewRequest.Zone.ZoneName + '/' + NewRequest.BaseUnit.BaseUnitName,
-      Details: NewRequest.Description,
-      ServiceGroup: NewRequest.Servicedetails.Id,
-      Priority: NewRequest.Priority.Id,
-      ServiceProviderId: 0,
-      SubCommunityId: NewRequest.Customer.SubCommunityId,
-      AssetId: NewRequest.Asset.Id,
-      BaseUnitId: NewRequest.ReportingLevelBaseUnit,
-      ZoneGroupId: NewRequest.ZoneGroup.ZoneGroupId,
-      SubBaseUnitId: NewRequest.SubUnit.SubBaseUnitId,
-      FaultCodeId: NewRequest.FaultCode.Id,
-      SourceId: 1,
-      ClientContractId: NewRequest.Contract.Id,
-      ParentId: 1,
-      PriorityChangeReasonId: NewRequest.PriorityReason.Id,
-      PriorityChangeRemarks: NewRequest.PriorityRemarks,
-      Latitude: Config.latitude,
-      Longitude: Config.longitude,
-      ReportingLevel: NewRequest.LocationLevel.Id,
-      ReportedBy: NewRequest.ReportedBy.ContactName,
-      ContactNumber: NewRequest.ReportedBy.MobileNumber,
-      PropertyId: NewRequest.Property.Id,
-      IsCustomerSignature: !isNullOrEmpty(
-        NewRequest.Contract.IsCustomerSignature,
-      )
-        ? NewRequest.Contract.IsCustomerSignature.toString()
-        : 'false',
-      IsTechnicianSignature: !isNullOrEmpty(
-        NewRequest.Contract.IsTechnicianSignature,
-      )
-        ? NewRequest.Contract.IsTechnicianSignature.toString()
-        : 'false',
-      IsBulkSignature: !isNullOrEmpty(NewRequest.Contract.IsBulkSignature)
-        ? NewRequest.Contract.IsBulkSignature.toString()
-        : 'false',
-      IsRequesterNotAvailable: !isNullOrEmpty(
-        NewRequest.Contract.IsRequesterNotAvailable,
-      )
-        ? NewRequest.Contract.IsRequesterNotAvailable.toString()
-        : 'false',
-      RCAApplicabilityId: NewRequest.FaultCode.RCAApplicabilityId,
-    };
 
-    ZConsole('apiCreateMaintenanceRequest FMD ', params);
-
-    const response = await apiCreateMaintenanceRequestFMD(params);
-    ZConsole(response);
-    if (response && response.Message === 'Success') {
-      Workorderno = response.MRRequests[0].MRRequestDetails[0].Wono;
-      WorkOrderId = response.MRRequests[0].MRRequestDetails[0].WoId;
-      //setSubmit(arr)
-      // setWorkOrderNo(Workorderno)
-      ZConsole(Workorderno);
-      ZConsole(WorkOrderId);
-
-      IsPhoto
-        ? (ZCommon.ShowLoading(false), setShowModel(true))
-        : await uploadPhotoDetails();
-    }
-  };
 
   const uploadPhotoDetails = async () => {
     for (let i = 0; i < imgList.length; i++) {
@@ -398,11 +333,9 @@ export default CreateNewRequest3 = props => {
             ZConsole('post_count_uploaded ', post_count_uploaded);
             ZConsole('imgList.length ', imgList.length);
             if (post_count_uploaded === imgList.length) {
-              if (Config.CompanyType === 'FMD') {
-                SubmitFormFMD();
-              } else {
+            
                 SubmitForm();
-              }
+              
             }
             // SavePhotoDetails(imageDateTime, ftype)
           }
@@ -668,11 +601,9 @@ export default CreateNewRequest3 = props => {
             style={{ marginVertical: 10 }}
             caption={'Submit'}
             onPress={() => {
-              if (Config.CompanyType === 'FMD') {
-                ValidationFMD();
-              } else {
+             
                 Validation();
-              }
+              
             }}
           />
         </View>

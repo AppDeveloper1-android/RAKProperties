@@ -41,6 +41,10 @@ import {
   apiSubZoneForFMD,
   apiSubUnitForFMD,
   apiBaseUnitListForFMD,
+  apiZoneForRAK,
+  apiLocationLevelRAK,
+  apiBaseUnitForRAK,
+  apiLocationSearchRAK,
 } from '@/Services/getDBData';
 import BarcodeQrScanner from '../QRScannerVesion';
 
@@ -66,8 +70,8 @@ const data = [
   { label: 'Item 8', value: '8' },
 ];
 let scan_data = '';
-
-let enable_zoneGroup = '0';
+let enable_Property = '0';
+//let enable_zoneGroup = '0';
 let enable_Zone = '0';
 let enable_subZone = '0';
 let enable_baseUnit = '0';
@@ -98,9 +102,6 @@ export default AddLocationAssetBaseScanFMD = props => {
   const [buildingList, setBuildingList] = useState([]);
   const [selectBuilding, setSelectBuilding] = useState({});
 
-  const [zoneGroupList, setzoneGroupList] = useState([]);
-  const [selectZoneGroup, setSelectZoneGroup] = useState({});
-
   const [zone, setZone] = useState([]);
   const [selectZone, setSelectZone] = useState({});
 
@@ -123,7 +124,7 @@ export default AddLocationAssetBaseScanFMD = props => {
   const [selectLocationSearch, setSelectLocationSearch] = useState({});
 
   const [propertyEnable, setPropertyEnable] = useState(false);
-  const [zoneGroupEnable, setZoneGroupEnable] = useState(false);
+
   const [zoneEnable, setZoneEnable] = useState(false);
   const [subZoneEnable, setsubZoneEnable] = useState(false);
   const [baseUnitEnable, setBaseUnitEnable] = useState(false);
@@ -186,22 +187,6 @@ export default AddLocationAssetBaseScanFMD = props => {
     if (Object.keys(selectBuilding).length == 0) {
       ZCommon.ShowSnack('Please fill Property !');
       return;
-    }
-
-    if (zoneGroupEnable) {
-      if (Object.keys(selectZoneGroup).length == 0) {
-        ZCommon.ShowSnack('Please fill Zone Group !');
-        return;
-      }
-    } else {
-      AddNewAssetFormFMD.zoneGroup = {
-        ZoneGroupCode: '0',
-        ZoneGroupId: '0',
-        ZoneGroupName: '',
-        BaseUnitId: '0',
-        BaseUnitName: '0',
-        BaseUnitCode: '0',
-      };
     }
 
     if (zoneEnable) {
@@ -285,39 +270,13 @@ export default AddLocationAssetBaseScanFMD = props => {
     if (level === '1') {
       ZConsole('AddNewAssetFormFMD.building ', AddNewAssetFormFMD.building);
       AddNewAssetFormFMD.ReportingLevelBaseUnit = AddNewAssetFormFMD.building;
-
-      /* {
-        BaseUnitCode: AddNewAssetFormFMD.building.BaseUnitCode,
-        BaseUnitName: AddNewAssetFormFMD.building.BaseUnitName,
-        BaseUnitId: AddNewAssetFormFMD.building.BaseUnitId,
-      }; */
     } else if (level === '2') {
-      ZConsole('AddNewAssetFormFMD.zoneGroup ', AddNewAssetFormFMD.zoneGroup);
-      AddNewAssetFormFMD.ReportingLevelBaseUnit = AddNewAssetFormFMD.zoneGroup;
-      /* {
-        BaseUnitCode: AddNewAssetFormFMD.zoneGroup.BaseUnitCode,
-        BaseUnitName: AddNewAssetFormFMD.zoneGroup.BaseUnitName,
-        BaseUnitId: AddNewAssetFormFMD.zoneGroup.BaseUnitId,
-      }; */
-    } else if (level === '3') {
       ZConsole('AddNewAssetFormFMD.zone ', AddNewAssetFormFMD.zone);
       AddNewAssetFormFMD.ReportingLevelBaseUnit = AddNewAssetFormFMD.zone;
-
-      /* {
-        BaseUnitCode: AddNewAssetFormFMD.zone.BaseUnitCode,
-        BaseUnitName: AddNewAssetFormFMD.zone.BaseUnitName,
-        BaseUnitId: AddNewAssetFormFMD.zone.BaseUnitId,
-      }; */
-    } else if (level === '4') {
+    } else if (level === '3') {
       ZConsole('AddNewAssetFormFMD.subzone ', AddNewAssetFormFMD.subzone);
       AddNewAssetFormFMD.ReportingLevelBaseUnit = AddNewAssetFormFMD.subzone;
-
-      /*  {
-        BaseUnitCode: AddNewAssetFormFMD.subzone.BaseUnitCode,
-        BaseUnitName: AddNewAssetFormFMD.subzone.BaseUnitName,
-        BaseUnitId: AddNewAssetFormFMD.subzone.BaseUnitId,
-      }; */
-    } else if (level === '5') {
+    } else if (level === '4') {
       ZConsole('AddNewAssetFormFMD.baseunit ', AddNewAssetFormFMD.baseunit);
 
       AddNewAssetFormFMD.ReportingLevelBaseUnit = {
@@ -370,7 +329,7 @@ export default AddLocationAssetBaseScanFMD = props => {
     setSelectBuilding({});
     setSelectLocation({});
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -400,7 +359,7 @@ export default AddLocationAssetBaseScanFMD = props => {
 
     setSelectLocation({});
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -435,7 +394,8 @@ export default AddLocationAssetBaseScanFMD = props => {
     setLocation([]);
 
     const params = {};
-    const response = await apiLocationLevel(params);
+    // const response = await apiLocationLevel(params);
+    const response = await apiLocationLevelRAK(params);
     if (response && response.Message === 'Success') {
       const arr = response.LocationLevel;
       let arrfilter = [];
@@ -464,7 +424,8 @@ export default AddLocationAssetBaseScanFMD = props => {
       ClientContractId: AddNewAssetFormFMD.contract.Id,
       AreaId: '0',
     };
-    const response = await apiLocationSearch(params);
+  //  const response = await apiLocationSearch(params);
+    const response = await apiLocationSearchRAK(params);
     if (response && response.Message === 'Success') {
       const arr = response.LocationDetailsSearch;
       if (arr) {
@@ -476,7 +437,7 @@ export default AddLocationAssetBaseScanFMD = props => {
   const LoadPropertyClientContract = async id => {
     setBuildingList([]);
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -501,8 +462,8 @@ export default AddLocationAssetBaseScanFMD = props => {
 
           setSelectBuilding(arr[0]);
 
-          if (enable_zoneGroup === '1') {
-            await LoadZoneGroupList(arr[0].Id);
+          if (enable_Zone === '1') {
+            await LoadZoneList(arr[0].Id);
           }
         }
       } else {
@@ -511,9 +472,7 @@ export default AddLocationAssetBaseScanFMD = props => {
     }
   };
 
-  const LoadZoneGroupList = async id => {
-    setzoneGroupList([]);
-    setSelectZoneGroup({});
+  const LoadZoneListOLD = async id => {
     setZone([]);
     setSelectZone({});
     setSubZone([]);
@@ -522,28 +481,27 @@ export default AddLocationAssetBaseScanFMD = props => {
     setSelectBaseUnit({});
     setSubUnit([]);
     setSelectSubUnit({});
+
     const params = {
-      PropertyId: id,
+      SubCommunityId: AddNewAssetFormFMD.building.Id,
+      ZoneGroupId: id,
     };
-    ZConsole('LoadZoneGroupList param', params);
+    const response = await apiZoneForFMD(params);
+    if (response && response.Zones[0]?.Zone?.length) {
+      const arr = response.Zones[0].Zone;
 
-    const response = await apiZoneGroupForFMD(params);
-
-    if (response && response.ZoneGroupForFMD?.length) {
-      const arr = response.ZoneGroupForFMD;
-
-      setzoneGroupList(arr);
-
+      setZone(arr);
       if (arr.length === 1) {
-        AddNewAssetFormFMD.zoneGroup = arr[0];
+        AddNewAssetFormFMD.zone = arr[0];
         if (isPhotoRestricted_flag === false) {
-          if (AddNewAssetFormFMD.zoneGroup.isPhotoRestricted === 'True') {
+          if (AddNewAssetFormFMD.zone.isPhotoRestricted === 'True') {
             setIsPhotoRestricted_flag(true);
           }
         }
-        setSelectZoneGroup(arr[0]);
-        if (enable_Zone === '1') {
-          await LoadZoneList(arr[0].ZoneGroupId);
+
+        setSelectZone(arr[0]);
+        if (enable_subZone === '1') {
+          await LoadSubZoneList(arr[0].Id);
         }
       }
     }
@@ -563,7 +521,7 @@ export default AddLocationAssetBaseScanFMD = props => {
       SubCommunityId: AddNewAssetFormFMD.building.Id,
       ZoneGroupId: id,
     };
-    const response = await apiZoneForFMD(params);
+    const response = await apiZoneForRAK(params);
     if (response && response.Zones[0]?.Zone?.length) {
       const arr = response.Zones[0].Zone;
 
@@ -721,30 +679,12 @@ export default AddLocationAssetBaseScanFMD = props => {
     return false;
   };
 
-  const SearchZoneGroup = async id => {
-    setzoneGroupList([]);
-
-    const params = {
-      PropertyId: id,
-    };
-    const response = await apiZoneGroupForFMD(params);
-    if (response && response.ZoneGroupForFMD?.length) {
-      const arr = response.ZoneGroupForFMD;
-
-      setzoneGroupList(arr || []);
-
-      return Array.isArray(arr) && arr.length > 0;
-    }
-    return false;
-  };
-
   const SearchZone = async id => {
     setZone([]);
     const params = {
-      SubCommunityId: AddNewAssetFormFMD.building.Id,
-      ZoneGroupId: id,
+      SubCommunityId: id,
     };
-    const response = await apiZoneForFMD(params);
+    const response = await apiZoneForRAK(params);
     if (response && response.Zones[0]?.Zone?.length) {
       const arr = response.Zones[0].Zone;
       setZone(arr || []);
@@ -832,7 +772,7 @@ export default AddLocationAssetBaseScanFMD = props => {
     setSelectCommunity({});
     setSelectCustomer({});
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -855,7 +795,7 @@ export default AddLocationAssetBaseScanFMD = props => {
     setCustomerList([]);
     setSelectCustomer({});
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -884,7 +824,7 @@ export default AddLocationAssetBaseScanFMD = props => {
   const LoadPropertyList = async id => {
     setBuildingList([]);
     setSelectBuilding({});
-    setSelectZoneGroup({});
+
     setSelectZone({});
     setSelectSubZone({});
     setSelectBaseUnit({});
@@ -1041,31 +981,10 @@ export default AddLocationAssetBaseScanFMD = props => {
     await final_Baseunit(AddNewAssetFormFMD.ReportingLevel.Id);
   };
 
-  const ZoneGroupSearch = async () => {
-    /* Zone Group */
-    if (AddNewAssetFormFMD.building.Id !== null) {
-      const hasZoneGroup = await SearchZoneGroup(
-        AddNewAssetFormFMD.building.Id,
-      );
-      if (hasZoneGroup) {
-        AddNewAssetFormFMD.zoneGroup = {
-          ZoneGroupName: scan_data.ZoneGroupName,
-          ZoneGroupId: scan_data.ZoneGroupId,
-          BaseUnitId: scan_data.baseunitid,
-          BaseUnitCode: scan_data.baseunitcode,
-          BaseUnitName: scan_data.baseunitname,
-        };
-        //setzoneGroupList([AddNewAssetFormFMD.zoneGroup]);
-        setSelectZoneGroup(AddNewAssetFormFMD.zoneGroup);
-      }
-    }
-  };
   const ZoneSearch = async () => {
     /* Zone */
-    if (AddNewAssetFormFMD.zoneGroup.ZoneGroupId !== null) {
-      const hasZone = await SearchZone(
-        AddNewAssetFormFMD.zoneGroup.ZoneGroupId,
-      );
+    if (AddNewAssetFormFMD.building.Id !== null) {
+      const hasZone = await SearchZone(AddNewAssetFormFMD.building.Id);
 
       if (hasZone) {
         AddNewAssetFormFMD.zone = {
@@ -1141,7 +1060,7 @@ export default AddLocationAssetBaseScanFMD = props => {
     setCustomerList([]);
     setLocation([]);
     setBuildingList([]);
-    setzoneGroupList([]);
+
     setZone([]);
     setSubZone([]);
     setBaseUnit([]);
@@ -1175,7 +1094,8 @@ export default AddLocationAssetBaseScanFMD = props => {
       Baseunitid: id,
     };
 
-    const response = await apiBaseUnitForFMD(params);
+    // const response = await apiBaseUnitForFMD(params);
+    const response = await apiBaseUnitForRAK(params);
 
     if (response && response.BaseUnitDetails[0]?.BaseUnit?.length) {
       const baseunitItem = response.BaseUnitDetails[0]?.BaseUnit[0];
@@ -1228,7 +1148,7 @@ export default AddLocationAssetBaseScanFMD = props => {
       Baseunitid: id,
     };
 
-    const response = await apiBaseUnitForFMD(params);
+    const response = await apiBaseUnitForRAK(params);
 
     if (response && response.BaseUnitDetails[0]?.BaseUnit?.length) {
       const arr = response.BaseUnitDetails[0]?.BaseUnit[0];
@@ -1281,7 +1201,6 @@ export default AddLocationAssetBaseScanFMD = props => {
 
   const all_level_check = () => {
     level_property();
-    level_zoneGroup();
     level_zone();
     level_subZone();
     level_baseUnit();
@@ -1289,14 +1208,7 @@ export default AddLocationAssetBaseScanFMD = props => {
   };
   const level_property = () => {
     enable_Property = '1';
-
     setPropertyEnable(true);
-  };
-
-  const level_zoneGroup = () => {
-    enable_zoneGroup = '1';
-    setZoneGroupEnable(true);
-    //setSelectZoneGroup("");
   };
 
   const level_zone = () => {
@@ -1322,19 +1234,6 @@ export default AddLocationAssetBaseScanFMD = props => {
     //  setSelectSubUnit("");
   };
 
-  const disable_zone_group = () => {
-    enable_zoneGroup = '0';
-    setZoneGroupEnable(false);
-    AddNewAssetFormFMD.zoneGroup = {
-      ZoneGroupCode: '0',
-      ZoneGroupId: '0',
-      ZoneGroupName: '',
-      BaseUnitName: '0',
-      BaseUnitCode: '0',
-      BaseUnitId: '0',
-    };
-    setSelectZoneGroup(AddNewAssetFormFMD.zoneGroup);
-  };
   const disable_zone = () => {
     enable_Zone = '0';
     setZoneEnable(false);
@@ -1391,16 +1290,9 @@ export default AddLocationAssetBaseScanFMD = props => {
   const LocationLevelSearch = async level => {
     if (level === '1') {
     } else if (level === '2') {
-      ZoneGroupSearch();
-    } else if (level === '3') {
-      ZoneGroupSearch();
-      ZoneSearch();
-    } else if (level === '4') {
-      ZoneGroupSearch();
       ZoneSearch();
       SubZoneSearch();
-    } else if (level === '5') {
-      ZoneGroupSearch();
+    } else if (level === '3') {
       ZoneSearch();
       SubZoneSearch();
       BaseunitSearch();
@@ -1412,36 +1304,25 @@ export default AddLocationAssetBaseScanFMD = props => {
     if (level === '1') {
       level_property();
 
-      disable_zone_group();
       disable_zone();
       disable_sub_zone();
       disable_base_unit();
       disable_sub_unit();
     } else if (level === '2') {
       level_property();
-      level_zoneGroup();
+      level_zone();
 
-      disable_zone();
       disable_sub_zone();
       disable_base_unit();
       disable_sub_unit();
     } else if (level === '3') {
       level_property();
-      level_zoneGroup();
-      level_zone();
-
-      disable_sub_zone();
-      disable_base_unit();
-      disable_sub_unit();
-    } else if (level === '4') {
-      level_property();
-      level_zoneGroup();
       level_zone();
       level_subZone();
 
       disable_base_unit();
       disable_sub_unit();
-    } else if (level === '5') {
+    } else if (level === '4') {
       all_level_check();
     }
   };
@@ -1844,8 +1725,7 @@ export default AddLocationAssetBaseScanFMD = props => {
                 onChange={item => {
                   setBuildingList([]);
                   setSelectBuilding({});
-                  setzoneGroupList([]);
-                  setSelectZoneGroup({});
+
                   setZone([]);
                   setSelectZone({});
                   setSubZone([]);
@@ -1927,29 +1807,7 @@ export default AddLocationAssetBaseScanFMD = props => {
                   }
                   // Zone Group
                   if (AddNewAssetFormFMD.building.Id !== null) {
-                    const hasZoneGroup = SearchZoneGroup(
-                      AddNewAssetFormFMD.building.Id,
-                    );
-
-                    if (hasZoneGroup) {
-                      AddNewAssetFormFMD.zoneGroup = {
-                        ZoneGroupName: item.ZoneGroupName,
-                        ZoneGroupId: item.ZoneGroupId,
-                        BaseUnitId: item.BaseUnitId,
-                        BaseUnitName: item.BaseUnitName,
-                        BaseUnitCode: item.BaseUnitCode,
-                      };
-                      // setzoneGroupList([AddNewAssetFormFMD.zoneGroup]);
-
-                      setSelectZoneGroup(AddNewAssetFormFMD.zoneGroup);
-                    }
-                  }
-
-                  // Zone
-                  if (AddNewAssetFormFMD.zoneGroup.ZoneGroupId !== null) {
-                    const hasZone = SearchZone(
-                      AddNewAssetFormFMD.zoneGroup.ZoneGroupId,
-                    );
+                    const hasZone = SearchZone(AddNewAssetFormFMD.building.Id);
                     if (hasZone) {
                       AddNewAssetFormFMD.zone = {
                         ZoneName: item.ZoneName,
@@ -2044,7 +1902,7 @@ export default AddLocationAssetBaseScanFMD = props => {
                       data={buildingList}
                       value={selectBuilding}
                       onChange={item => {
-                        LoadZoneGroupList(item.Id);
+                        LoadZoneList(item.Id);
                         AddNewAssetFormFMD.building = item;
                         if (isPhotoRestricted_flag === false) {
                           if (
@@ -2061,54 +1919,7 @@ export default AddLocationAssetBaseScanFMD = props => {
                   }
                 />
               ) : null}
-              {zoneGroupEnable ? (
-                <ZFormField
-                  label={'Zone Group'}
-                  mandatory={true}
-                  mt={Config.formField.mt}
-                  valueField={
-                    <Dropdown
-                      // disable={zoneGroupEnable}
-                      selectedTextStyle={{
-                        color: colors.black,
-                        fontFamily: Config.font.regular,
-                        fontSize: 13,
-                      }}
-                      style={styles.dropdown}
-                      search
-                      placeholderStyle={styles.placeholderStyles}
-                      itemTextStyle={{
-                        color: colors.black,
-                        fontFamily: Config.font.regular,
-                      }}
-                      inputSearchStyle={{
-                        color: colors.text1,
-                        fontFamily: Config.font.regular,
-                      }}
-                      searchPlaceholder="Search..."
-                      labelField="ZoneGroupName"
-                      valueField="ZoneGroupId"
-                      placeholder={'Zone Group'}
-                      data={zoneGroupList}
-                      value={selectZoneGroup}
-                      dropdownPosition="top"
-                      onChange={item => {
-                        LoadZoneList(item.ZoneGroupId);
-                        AddNewAssetFormFMD.zoneGroup = item;
-                        if (isPhotoRestricted_flag === false) {
-                          if (
-                            AddNewAssetFormFMD.zoneGroup.isPhotoRestricted ===
-                            'True'
-                          ) {
-                            setIsPhotoRestricted_flag(true);
-                          }
-                        }
-                        setSelectZoneGroup(item);
-                      }}
-                    />
-                  }
-                />
-              ) : null}
+
               {zoneEnable ? (
                 <ZFormField
                   label={'Zone'}

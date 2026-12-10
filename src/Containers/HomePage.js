@@ -61,6 +61,8 @@ import {
   apiPunchInClientContract,
   apiPunchInAreaGroup,
   apiCheckLogOut,
+  apiAssetForRAK,
+  apiBaseUnitForRAK,
 } from '@/Services/getDBData';
 
 import {
@@ -3182,7 +3184,7 @@ export default HomePage = props => {
       Baseunitid: id,
     };
 
-    const response = await apiScanBaseUnit(params);
+    const response = await apiBaseUnitForRAK(params);
 
     if (response && response.BaseUnitDetails[0]?.BaseUnit?.length) {
       var data = response.BaseUnitDetails[0]?.BaseUnit[0];
@@ -3346,8 +3348,7 @@ export default HomePage = props => {
       TypeId: '1',
     };
 
-    //const response = await apiGetAssetDetails(params);
-    const response = await apiAssetForFMD(params);
+    const response = await apiAssetForRAK(params);
     if (response && response.Assets[0]?.Asset?.length) {
       const asset_item = response.Assets[0].Asset[0];
 
@@ -3698,7 +3699,7 @@ export default HomePage = props => {
       TypeId: barcode.name === 'Old Code' ? '2' : '1',
     };
 
-    const response = await apiGetAssetDetails(params);
+    const response = await apiAssetForRAK(params);
     if (response && response.Assets[0]?.Asset?.length) {
       const asset_item = response.Assets[0].Asset[0];
       props.navigation.navigate('CreateNewRequestScanStack', {
@@ -4850,7 +4851,7 @@ export default HomePage = props => {
     setResultPrevious();
   };
 
-/*   React.useEffect(() => {
+  /*   React.useEffect(() => {
     if (offline) {
       return;
     }
@@ -4893,72 +4894,68 @@ export default HomePage = props => {
  */
 
   React.useEffect(() => {
-  if (offline) {
-    if (intervalRef_GEO.current) {
-      clearInterval(intervalRef_GEO.current);
-      intervalRef_GEO.current = null;
-    }
-    return;
-  }
-
-  let isMounted = true;
-
-  const getLocation = () => {
-    if (isLocationRequestInProgress.current || !isMounted) {
+    if (offline) {
+      if (intervalRef_GEO.current) {
+        clearInterval(intervalRef_GEO.current);
+        intervalRef_GEO.current = null;
+      }
       return;
     }
 
-    isLocationRequestInProgress.current = true;
+    let isMounted = true;
 
-    Geolocation.getCurrentPosition(
-      position => {
-        isLocationRequestInProgress.current = false;
+    const getLocation = () => {
+      if (isLocationRequestInProgress.current || !isMounted) {
+        return;
+      }
 
-        if (!isMounted) {
-          return;
-        }
+      isLocationRequestInProgress.current = true;
 
-        Config.latitude = position.coords.latitude;
-        Config.longitude = position.coords.longitude;
+      Geolocation.getCurrentPosition(
+        position => {
+          isLocationRequestInProgress.current = false;
 
-        console.log('Latitude:', Config.latitude);
-        console.log('Longitude:', Config.longitude);
-        console.log('Accuracy:', position.coords.accuracy);
-      },
-      error => {
-        isLocationRequestInProgress.current = false;
+          if (!isMounted) {
+            return;
+          }
 
-        console.warn(
-          'Location error:',
-          error.code,
-          error.message,
-        );
-      },
-      {
-        enableHighAccuracy: true,
-        timeout: 30000,
-        maximumAge: 10000,
-        forceRequestLocation: true,
-        showLocationDialog: true,
-      },
-    );
-  };
+          Config.latitude = position.coords.latitude;
+          Config.longitude = position.coords.longitude;
 
-  // Get location immediately
-  getLocation();
+          console.log('Latitude:', Config.latitude);
+          console.log('Longitude:', Config.longitude);
+          console.log('Accuracy:', position.coords.accuracy);
+        },
+        error => {
+          isLocationRequestInProgress.current = false;
 
-  // Repeat every 2 minutes
-  intervalRef_GEO.current = setInterval(getLocation, 2 * 60000);
+          console.warn('Location error:', error.code, error.message);
+        },
+        {
+          enableHighAccuracy: true,
+          timeout: 30000,
+          maximumAge: 10000,
+          forceRequestLocation: true,
+          showLocationDialog: true,
+        },
+      );
+    };
 
-  return () => {
-    isMounted = false;
+    // Get location immediately
+    getLocation();
 
-    if (intervalRef_GEO.current) {
-      clearInterval(intervalRef_GEO.current);
-      intervalRef_GEO.current = null;
-    }
-  };
-}, [offline]);
+    // Repeat every 2 minutes
+    intervalRef_GEO.current = setInterval(getLocation, 2 * 60000);
+
+    return () => {
+      isMounted = false;
+
+      if (intervalRef_GEO.current) {
+        clearInterval(intervalRef_GEO.current);
+        intervalRef_GEO.current = null;
+      }
+    };
+  }, [offline]);
 
   const startApiInterval = async () => {
     if (intervalRef.current) return; // already running

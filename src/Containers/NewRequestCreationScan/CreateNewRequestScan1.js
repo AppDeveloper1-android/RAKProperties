@@ -230,18 +230,7 @@ export default CreateNewRequest1 = props => {
       ZCommon.ShowSnack('Please fill Base Unit !');
       return;
     }
-    if (Config.CompanyType === 'FMD') {
-      /*  if (Object.keys(selectSubUnit).length == 0) {
-              ZCommon.ShowSnack("Please fill Sub Unit !");
-              return;
-            } */
-      if (Object.keys(selectSubUnit).length == 0) {
-        NewRequest.SubUnit = {
-          SubBaseUnitId: '0',
-          SubBaseUnitName: '',
-        };
-      }
-    }
+
 
     if (Object.keys(selectContract).length == 0) {
       ZCommon.ShowSnack('Please fill Contract !');
@@ -563,7 +552,7 @@ export default CreateNewRequest1 = props => {
       <SeperatorLine style={{ marginHorizontal: -15 }} />
 
       <ScrollView>
-        {subZoneEnable ? (
+      
           <ZFormField
             mt={5}
             label={'SubZone'}
@@ -598,8 +587,8 @@ export default CreateNewRequest1 = props => {
               />
             }
           />
-        ) : null}
-        {baseUnitEnable ? (
+       
+      
           <ZFormField
             mt={5}
             label={'Base Unit'}
@@ -639,47 +628,10 @@ export default CreateNewRequest1 = props => {
               />
             }
           />
-        ) : null}
-        {Config.CompanyType === 'FMD' ? (
-          subUnitEnable ? (
-            <ZFormField
-              mt={5}
-              label={'Sub Unit (optional)'}
-              mandatory={false}
-              valueField={
-                <Dropdown
-                  disable={!first}
-                  selectedTextStyle={styles.selectedStyle}
-                  style={styles.dropdown}
-                  search
-                  placeholderStyle={styles.placeholderStyles}
-                  itemTextStyle={{
-                    color: colors.black,
-                    fontFamily: Config.font.regular,
-                  }}
-                  inputSearchStyle={{
-                    color: colors.text1,
-                    fontFamily: Config.font.regular,
-                  }}
-                  searchPlaceholder="Search..."
-                  labelField="SubBaseUnitName"
-                  searchField="SubBaseUnitName"
-                  valueField="SubBaseUnitId"
-                  placeholder={'Select Sub Unit'}
-                  data={subUnit}
-                  value={selectSubUnit}
-                  onChange={item => {
-                    NewRequest.SubUnit = item;
-                    setSelectSubUnit(item);
-                  }}
-                />
-              }
-            />
-          ) : null
-        ) : null}
+     
+    
 
-        {Config.CompanyType === 'FMC' ? (
-          <>
+       
             <View
               style={{
                 flexDirection: 'row',
@@ -753,8 +705,8 @@ export default CreateNewRequest1 = props => {
                 LoadAsset();
               }}
             />
-          </>
-        ) : null}
+          
+      
         <ZFormField
           label={'Asset (optional)'}
           mt={5}

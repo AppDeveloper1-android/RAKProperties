@@ -51,7 +51,7 @@ export default AssetVerificationFMD = (props) => {
     { title: "Area", field: asset_items.AreaName },
     { title: "Customer", field: asset_items.ClientName },
     { title: "Property", field: asset_items.PropertyName },
-    { title: "Zone Group", field: asset_items.ZoneName },
+   // { title: "Zone Group", field: asset_items.ZoneName },
     { title: "Zone", field: asset_items.ZoneName },
     { title: "Sub Zone", field: asset_items.SubZoneName },
     { title: "Base Unit", field: asset_items.BaseUnitName },

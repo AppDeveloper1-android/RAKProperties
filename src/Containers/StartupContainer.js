@@ -111,7 +111,7 @@ const apiUrlMap = {
   [`${Config.Prime}-${Config.UAT_key}`]:
     'http://reflexion-techapp-uat.prime.net:9000/Service.svc/',
   [`${Config.Lattice_FMD}-${Config.Lattice_UAT_key}`]:
-    'http://latticedxb.fortiddns.com:4050/Service.svc/',
+    'http://192.168.2.30:4050/Service.svc/',
   [`${Config.EAD}-${Config.UAT_key}`]:
     'https://reflexion-techapp-uat.ead.ae/Service.svc/',
   [`${Config.EAD}-${Config.Live_Key}`]:
@@ -306,13 +306,9 @@ const StartupContainer = () => {
       if (value !== null) {
         setIsFlag(value === 'true');
         const strBaseURL = await AsyncStorage.getItem('baseUrl');
-        // api.defaults.baseURL = strBaseURL;
-        // Config.baseURLLocal = strBaseURL;
-        // ZConsole('Current URL ', strBaseURL);
-
-        api.defaults.baseURL = 'http://192.168.2.30:4050/Service.svc/';
-        Config.baseURLLocal = 'http://192.168.2.30:4050/Service.svc/';
-        ZConsole('Current URL ', 'http://192.168.2.30:4050/Service.svc/');
+         api.defaults.baseURL = strBaseURL;
+         Config.baseURLLocal = strBaseURL;
+         ZConsole('Current URL ', strBaseURL); 
         await pageData();
       } else {
         setshowAdminLogin(true);

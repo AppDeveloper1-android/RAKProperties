@@ -75,9 +75,9 @@ export default CreateNewRequest = (props) => {
   const [location, setLocation] = useState([]);
   const [selectLocation, setSelectLocation] = useState({});
 
-  const [propertyEnable, setPropertyEnable] = useState(false);
+  const [propertyEnable, setPropertyEnable] = useState(true);
   const [zoneGroupEnable, setZoneGroupEnable] = useState(false);
-  const [zoneEnable, setZoneEnable] = useState(false);
+  const [zoneEnable, setZoneEnable] = useState(true);
 
   const [reportedBy, setReportedBy] = useState([]);
   const [selectedReportedBy, setSelectedReportedBy] = useState({});
@@ -225,23 +225,13 @@ export default CreateNewRequest = (props) => {
       ZCommon.ShowSnack("Please fill Client !");
       return;
     }
-    if (Config.CompanyType === "FMD") {
-      if (Object.keys(selectedReportedBy).length == 0) {
-        ZCommon.ShowSnack("Reported by Field Is Empty !");
-        return;
-      }
-    }
+  
 
     if (Object.keys(selectBuilding).length == 0) {
       ZCommon.ShowSnack("Please fill Property !");
       return;
     }
-    if (Config.CompanyType === "FMD") {
-      if (Object.keys(selectZoneGroup).length == 0) {
-        ZCommon.ShowSnack("Please fill Zone Group !");
-        return;
-      }
-    }
+  
     if (Object.keys(selectZone).length == 0) {
       ZCommon.ShowSnack("Please fill Zone !");
       return;
@@ -285,34 +275,6 @@ export default CreateNewRequest = (props) => {
     }
   };
 
-  /* --------------------------------------- */
-  /* FMD Validations */
-
-  const all_level_check = () => {
-    level_property();
-    level_zoneGroup();
-    level_zone();
-  };
-  const level_property = () => {
-    setPropertyEnable(true);
-  };
-
-  const level_zoneGroup = () => {
-    setZoneGroupEnable(true);
-  };
-
-  const level_zone = () => {
-    setZoneEnable(true);
-  };
-
-  const disable_zone_group = () => {
-    setZoneGroupEnable(false);
-  };
-  const disable_zone = () => {
-    setZoneEnable(false);
-  };
-
-  /* --------------------------------------- */
 
   React.useEffect(() => {
     if (isFrom === 1) {
@@ -332,8 +294,8 @@ export default CreateNewRequest = (props) => {
       S_SubZoneId = fromItem.SubZoneId;
       S_ZoneId = fromItem.ZoneId;
       S_ZoneName = fromItem.ZoneName;
-      S_ZoneGroupId = fromItem.ZoneGroupId;
-      S_ZoneGroupName = fromItem.ZoneGroupName;
+   //   S_ZoneGroupId = fromItem.ZoneGroupId;
+    //  S_ZoneGroupName = fromItem.ZoneGroupName;
       S_Customer = fromItem.ContractName;
       S_isPhotoRestricted = fromItem.isPhotoRestricted;
       S_ContractCode = "";
@@ -364,8 +326,8 @@ export default CreateNewRequest = (props) => {
       S_ZoneId = fromItem.Zoneid;
       S_ZoneName = fromItem.Zonename;
 
-      S_ZoneGroupId = fromItem.ZoneGroupId;
-      S_ZoneGroupName = fromItem.ZoneGroupName;
+     // S_ZoneGroupId = fromItem.ZoneGroupId;
+      //S_ZoneGroupName = fromItem.ZoneGroupName;
 
       S_Customer = fromItem.ContractName;
       S_isPhotoRestricted = fromItem.isPhotoRestricted;
@@ -389,7 +351,8 @@ export default CreateNewRequest = (props) => {
       S_IsBulkSignature = fromItem.IsBulkSignature;
     }
 
-    if (!checkValidString(fromItem.IsRequesterNotAvailable.toString())) {
+    // GetAssetForRAK does not return IsRequesterNotAvailable, so guard against undefined
+    if (!checkValidString(fromItem.IsRequesterNotAvailable?.toString())) {
       S_IsRequesterNotAvailable = false;
     } else {
       S_IsRequesterNotAvailable = fromItem.IsRequesterNotAvailable;
@@ -545,7 +508,7 @@ export default CreateNewRequest = (props) => {
       ZoneName: S_ZoneName,
     };
 
-    setZoneGroup([
+  /*   setZoneGroup([
       {
         ZoneGroupId: S_ZoneGroupId,
         ZoneGroupName: S_ZoneGroupName,
@@ -560,8 +523,8 @@ export default CreateNewRequest = (props) => {
       ZoneGroupId: S_ZoneGroupId,
       ZoneGroupName: S_ZoneGroupName,
     };
-
-    LocationLevelValidation(fromItem.LocationTypeId);
+ */
+  //  LocationLevelValidation(fromItem.LocationTypeId);
 
     // NewRequest.SubZone = {
     //   Id: S_SubZoneId,
@@ -573,12 +536,7 @@ export default CreateNewRequest = (props) => {
 
   React.useEffect(() => {
     const willFocusSubscription = navigation.addListener("focus", () => {
-      if (Config.CompanyType === "FMD") {
-        if (NewRequest.isEnabled) {
-          setReportedBy([NewRequest.ReportedBy]);
-          setSelectedReportedBy(NewRequest.ReportedBy);
-        }
-      } else {
+     
         if (!isNullOrEmpty(Config.userInfo.ContactId)) {
           NewRequest.ReportedBy = {
             ContactId: Config.userInfo.ContactId,
@@ -590,7 +548,7 @@ export default CreateNewRequest = (props) => {
           setReportedBy([NewRequest.ReportedBy]);
           setSelectedReportedBy(NewRequest.ReportedBy);
         }
-      }
+      
     });
     return willFocusSubscription;
   }, [navigation]);
@@ -692,44 +650,7 @@ export default CreateNewRequest = (props) => {
           </>
         ) : null}
 
-        {/*     <ZFormField
-          mt={5}
-          label={"Area"}
-          mandatory={true}
-          valueField={
-            <Dropdown
-              disable={!first}
-              selectedTextStyle={styles.selectedStyle}
-              style={styles.dropdown}
-              search
-              data={area}
-              inputSearchStyle={{
-                color: colors.text1,
-                fontFamily: Config.font.regular,
-              }}
-              searchField="AreaGroupName"
-              labelField="AreaGroupName"
-              valueField="id"
-              placeholder={"Select Area"}
-              placeholderStyle={styles.placeholderStyles}
-              itemTextStyle={{
-                color: colors.black,
-                fontFamily: Config.font.regular,
-              }}
-              searchPlaceholder="Search..."
-              value={selectArea.id}
-              onChange={(item) => {
-                ZConsole("OnClick");
-                setNRType(1);
-                clientId = item.id;
-                LoadCustomer(item.id);
-                NewRequest.Area = item;
-                setSelectArea(item);
-              }}
-            />
-          }
-        />
- */}
+
         <ZFormField
           mt={5}
           label={"Client"}
@@ -768,120 +689,7 @@ export default CreateNewRequest = (props) => {
           }
         />
 
-        {Config.CompanyType === "FMD" ? (
-          <>
-            <ZFormField
-              mt={5}
-              label={"Location Level"}
-              mandatory={true}
-              valueField={
-                <Dropdown
-                  disable={!first}
-                  selectedTextStyle={styles.selectedStyle}
-                  style={styles.dropdown}
-                  search
-                  placeholderStyle={styles.placeholderStyles}
-                  itemTextStyle={{
-                    color: colors.black,
-                    fontFamily: Config.font.regular,
-                  }}
-                  inputSearchStyle={{
-                    color: colors.text1,
-                    fontFamily: Config.font.regular,
-                  }}
-                  searchPlaceholder="Search..."
-                  labelField="LocationType"
-                  searchField="LocationType"
-                  valueField="Id"
-                  placeholder={"Select Location Level"}
-                  data={location}
-                  value={selectLocation.Id}
-                  onChange={(item) => {
-                    NewRequest.LocationLevel = item;
-                    let level = item.Id;
-                    setSelectLocation(item);
-                  }}
-                />
-              }
-            />
-
-            <TouchableOpacity
-              onPress={() => {
-                props.navigation.navigate("ReportedBySearch", {
-                  reportFrom: "1",
-                  ClientContractId: NewRequest.Contract.Id,
-                });
-              }}
-            >
-              <ZFormField
-                mt={5}
-                label={"Reported By"}
-                mandatory={true}
-                valueField={
-                  <Dropdown
-                    disable={!first}
-                    selectedTextStyle={styles.selectedStyle}
-                    style={styles.dropdown}
-                    search
-                    placeholderStyle={styles.placeholderStyles}
-                    itemTextStyle={{
-                      color: colors.black,
-                      fontFamily: Config.font.regular,
-                    }}
-                    inputSearchStyle={{
-                      color: colors.text1,
-                      fontFamily: Config.font.regular,
-                    }}
-                    searchPlaceholder="Search..."
-                    labelField="ContactName"
-                    searchField="ContactName"
-                    valueField="ContactId"
-                    placeholder={"Select Reported By"}
-                    data={reportedBy}
-                    value={selectedReportedBy}
-                    onChange={(item) => {
-                      NewRequest.ReportedBy = item;
-                      setSelectedReportedBy(item);
-                    }}
-                  />
-                }
-              />
-            </TouchableOpacity>
-            <ZFormField
-              mt={5}
-              label={"Client Contract / Facility"}
-              mandatory={true}
-              valueField={
-                <Dropdown
-                  disable={!first}
-                  selectedTextStyle={styles.selectedStyle}
-                  style={styles.dropdown}
-                  search
-                  placeholderStyle={styles.placeholderStyles}
-                  itemTextStyle={{
-                    color: colors.black,
-                    fontFamily: Config.font.regular,
-                  }}
-                  inputSearchStyle={{
-                    color: colors.text1,
-                    fontFamily: Config.font.regular,
-                  }}
-                  searchPlaceholder="Search..."
-                  labelField="ContractName"
-                  searchField="ContractName"
-                  valueField="Id"
-                  placeholder={"Select Client Contract / Facility"}
-                  data={contract}
-                  value={selectContract}
-                  onChange={(item) => {
-                    NewRequest.Contract = item;
-                    setSelectContract(item);
-                  }}
-                />
-              }
-            />
-          </>
-        ) : null}
+   
 
         {propertyEnable ? (
           <ZFormField
@@ -913,55 +721,16 @@ export default CreateNewRequest = (props) => {
                 onChange={(item) => {
                   NewRequest.Property = item;
                   setSelectBuilding(item);
-                  if (Config.CompanyType === "FMC") {
+                
                     LoadZoneList(item.Id);
-                  } else {
-                    LoadZoneGroupList(item.Id);
-                  }
+                
                 }}
               />
             }
           />
         ) : null}
 
-        {Config.CompanyType === "FMD" ? (
-          zoneGroupEnable ? (
-            <ZFormField
-              mt={5}
-              label={"Zone Group"}
-              mandatory={true}
-              valueField={
-                <Dropdown
-                  disable={!first}
-                  selectedTextStyle={styles.selectedStyle}
-                  style={styles.dropdown}
-                  search
-                  placeholderStyle={styles.placeholderStyles}
-                  itemTextStyle={{
-                    color: colors.black,
-                    fontFamily: Config.font.regular,
-                  }}
-                  inputSearchStyle={{
-                    color: colors.text1,
-                    fontFamily: Config.font.regular,
-                  }}
-                  searchPlaceholder="Search..."
-                  labelField="ZoneGroupName"
-                  searchField="ZoneGroupName"
-                  valueField="ZoneGroupId"
-                  placeholder={"Select Zone Group"}
-                  data={zoneGroup}
-                  value={selectZoneGroup}
-                  onChange={(item) => {
-                    NewRequest.ZoneGroup = item;
-                    setSelectZoneGroup(item);
-                    LoadZoneByZoneGroupId(item.Id);
-                  }}
-                />
-              }
-            />
-          ) : null
-        ) : null}
+    
 
         {zoneEnable ? (
           <ZFormField

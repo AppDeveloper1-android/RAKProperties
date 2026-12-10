@@ -625,7 +625,7 @@ export default AssetVerifySubmitForm = (props) => {
         field: AssetEditForm.ReportingLevel.LocationTypeDescription,
       },
       { title: "Property", field: AssetEditForm.building.PropertyName },
-      { title: "Zone Group", field: AssetEditForm.zonegroup.ZoneGroupName },
+   //   { title: "Zone Group", field: AssetEditForm.zonegroup.ZoneGroupName },
       { title: "Zone", field: AssetEditForm.zone.ZoneName },
       { title: "Subzone", field: AssetEditForm.subzone.SubZoneName },
       { title: "Baseunit", field: AssetEditForm.baseunit.BaseUnitName },

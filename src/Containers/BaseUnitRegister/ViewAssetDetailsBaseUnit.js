@@ -703,7 +703,7 @@ export default ViewAssetDetailsBaseUnit = (props) => {
         field: asset_items.LocationTypeDescription,
       },
       { title: "Property", field: asset_items.PropertyName },
-      { title: "Zone Group", field: asset_items.ZoneGroupName },
+     // { title: "Zone Group", field: asset_items.ZoneGroupName },
       { title: "Zone", field: asset_items.ZoneName },
       { title: "Subzone", field: asset_items.SubZoneName },
       { title: "Baseunit", field: asset_items.BaseUnitName },

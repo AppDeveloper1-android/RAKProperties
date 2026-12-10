@@ -5900,3 +5900,81 @@ export const apiSavePhotoDetailsForFMD = async params => {
     'Save Photo Details For FMD',
   );
 };
+
+export const apiLocationLevelRAK = async params => {
+  const headers = {
+    Token: Config.Token,
+    SessionId: Config.deviceID,
+    BaseUnitId: params.BaseUnitId,
+  };
+  return await commonAPICall(
+    EndPoints.GetLocationLevelForRAK,
+    headers,
+    'Location level data',
+  );
+};
+
+export const apiZoneForRAK = async params => {
+  const headers = {
+    Token: Config.Token,
+    SessionId: Config.deviceID,
+    SubCommunityId: params.SubCommunityId,
+  };
+  return await commonAPICall(EndPoints.ZoneForRAK, headers, 'By ZoneId data');
+};
+
+export const apiBaseUnitForRAK = async params => {
+  const headers = {
+    Baseunitid: params.Baseunitid,
+    Token: Config.Token,
+    SessionId: Config.deviceID,
+    DeviceName: Config.DeviceName,
+    IPAddress: Config.IpAddress,
+    UniqueReferenceKey: Config.deviceID,
+  };
+  return await commonAPICall(
+    EndPoints.BaseUnitForRAK,
+    headers,
+    'BaseUnit List data',
+  );
+};
+
+export const apiAssetForRAK = async params => {
+  const headers = {
+    Token: Config.Token,
+    AssetCode: params.AssetCode,
+    TypeId: params.TypeId,
+  };
+  return await commonAPICall(
+    EndPoints.AssetForRAK,
+    headers,
+    'Asset For RAK Scan',
+  );
+};
+
+export const apiCheckETagAvailabilityForRAK = async params => {
+  const headers = {
+    Token: Config.Token,
+    SearchInput: params.SearchInput,
+  };
+  return await commonAPICall(
+    EndPoints.CheckETagAvailabilityForRAK,
+    headers,
+    'CheckETagAvailabilityForRAK',
+  );
+};
+
+export const apiLocationSearchRAK = async param => {
+  const headers = {
+    Token: Config.Token,
+    SessionId: Config.deviceID,
+    LocationTypeId: param.LocationTypeId,
+    ClientContractId: param.ClientContractId,
+    AreaId: param.AreaId,
+  };
+  return await commonAPICall(
+    EndPoints.LocationSearchRAK,
+    headers,
+    'Location Seach Details data',
+  );
+};

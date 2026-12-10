@@ -33,6 +33,7 @@ import {
   apiAssetCriticality,
   apiAssetOwnType,
   apiCheckETagAvailability,
+  apiCheckETagAvailabilityForRAK,
   apiGetAssetCheckForFMD,
 } from '@/Services/getDBData';
 import { Dropdown } from 'react-native-element-dropdown';
@@ -56,7 +57,7 @@ export default AddAssetInfoFMD = props => {
   const [result, setResult] = useState();
 
   const [assetColor, setAssetColor] = useState('lightgray');
-  const [enableVerify, setEnableverify] = useState(false);
+  const [enableVerify, setEnableverify] = useState(true);
   const [assetCode, setAssetCode] = useState('');
   const [showError, setShowError] = useState(false);
   const [assetName, setAssetName] = useState('');
@@ -102,7 +103,7 @@ export default AddAssetInfoFMD = props => {
       return;
     }
 
-    if (assetCode.length !== 8) {
+    if (assetCode.length !== 7) {
       ZCommon.ShowSnack('Invalid Asset Tag ');
       return;
     }
@@ -224,6 +225,12 @@ export default AddAssetInfoFMD = props => {
   };
 
   const handleChangeAsset = input => {
+    // Allow digits only, max 7 (e.g. 1234567)
+    const digits = (input || '').replace(/[^0-9]/g, '').slice(0, 7);
+    setAssetCode(digits);
+  };
+
+    const handleChangeAssetOLD = input => {
     if (!input) {
       setAssetCode('');
       return;
@@ -252,7 +259,7 @@ export default AddAssetInfoFMD = props => {
       SearchInput: code,
     };
 
-    const response = await apiCheckETagAvailability(params);
+    const response = await apiCheckETagAvailabilityForRAK(params);
     if (
       response &&
       response.CheckTheETagAvailability?.length &&
@@ -375,7 +382,7 @@ export default AddAssetInfoFMD = props => {
     });
   }, [navigation]);
 
-  useEffect(() => {
+  /* useEffect(() => {
     ZConsole('isFrom', isFrom);
     ZConsole('From Asset Info ', work_order_item);
 
@@ -391,7 +398,7 @@ export default AddAssetInfoFMD = props => {
       setAssetColor('lightgray');
     }
   }, [assetCode]);
-
+ */
   useEffect(() => {
     PageData();
   }, []);
@@ -505,7 +512,8 @@ export default AddAssetInfoFMD = props => {
                   onChangeText={handleChangeAsset}
                   placeholder={'New Asset Tag Code'}
                   value={assetCode}
-                  max={8}
+                  max={7}
+                  keyboard={'number-pad'}
                   style={{
                     borderColor: assetColor,
                     backgroundColor: colors.white,
@@ -784,7 +792,7 @@ export default AddAssetInfoFMD = props => {
               </View>
             </TouchableOpacity>
 
-            {AddNewAssetFormFMD.subcatogory.IsCapacityApplicable === 'True' ? (
+            {AddNewAssetFormFMD.subcatogory?.IsCapacityApplicable === 'True' ? (
               <View
                 style={{
                   flexDirection: 'row',
